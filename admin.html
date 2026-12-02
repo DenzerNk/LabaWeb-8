@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Навчальна сторінка адміністрування каталогу вудок гри Fisch: таблиця елементів та форма додавання">
+    <title>Адміністрування каталогу – Fisch: Енциклопедія Рибалки</title>
+    <link rel="icon" href="favicon.ico">
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+    <header id="site-header" class="site-header">
+        <p class="site-header__brand"><strong>Fisch: Енциклопедія Рибалки</strong></p>
+        <p class="site-header__author">Автор проєкту: Милка Данила, студент групи ІН-42/2</p>
+        <nav aria-label="Основна навігація" class="site-nav">
+            <ul class="site-nav__list">
+                <li class="site-nav__item"><a href="index.html" class="site-nav__link">Каталог вудок</a></li>
+                <li class="site-nav__item"><a href="details.html" class="site-nav__link">Деталі вудки</a></li>
+                <li class="site-nav__item"><a href="about.html" class="site-nav__link">Про проєкт</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main class="page-main">
+        <h1>Адміністрування каталогу вудок</h1>
+        <p class="measure">Ця сторінка є навчальною імітацією адміністративного інтерфейсу у статичному проєкті: без серверної частини вона не захищає доступ і не зберігає зміни на сервері</p>
+        <section id="catalog-table-section">
+            <h2>Список вудок у каталозі</h2>
+            <table class="data-table">
+                <caption>Поточні елементи каталогу вудок гри Fisch</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Назва</th>
+                        <th scope="col">Категорія</th>
+                        <th scope="col" class="num">Вартість (C$)</th>
+                        <th scope="col">Наявність</th>
+                        <th scope="col">Дії</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th scope="row">Flimsy Rod</th>
+                        <td><span class="badge" data-category="starter">Початкові</span></td>
+                        <td class="num"><data value="0">0</data></td>
+                        <td><span class="status-pill" data-in-stock="true">Так</span></td>
+                        <td><div class="table-actions"><a href="admin-edit.html">Редагувати: Flimsy Rod</a></div></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Carbon Rod</th>
+                        <td><span class="badge" data-category="pro">Професійні</span></td>
+                        <td class="num"><data value="2000">2 000</data></td>
+                        <td><span class="status-pill" data-in-stock="true">Так</span></td>
+                        <td><div class="table-actions"><a href="admin-edit.html">Редагувати: Carbon Rod</a></div></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Fast Rod</th>
+                        <td><span class="badge" data-category="special">Спеціальні</span></td>
+                        <td class="num"><data value="4500">4 500</data></td>
+                        <td><span class="status-pill" data-in-stock="false">Ні</span></td>
+                        <td><div class="table-actions"><a href="admin-edit.html">Редагувати: Fast Rod</a></div></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Long Rod</th>
+                        <td><span class="badge" data-category="pro">Професійні</span></td>
+                        <td class="num"><data value="4500">4 500</data></td>
+                        <td><span class="status-pill" data-in-stock="false">Ні</span></td>
+                        <td><div class="table-actions"><a href="admin-edit.html">Редагувати: Long Rod</a></div></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Magnet Rod</th>
+                        <td><span class="badge" data-category="special">Спеціальні</span></td>
+                        <td class="num"><data value="15000">15 000</data></td>
+                        <td><span class="status-pill" data-in-stock="false">Ні</span></td>
+                        <td><div class="table-actions"><a href="admin-edit.html">Редагувати: Magnet Rod</a></div></td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Destiny Rod</th>
+                        <td><span class="badge" data-category="special">Спеціальні</span></td>
+                        <td class="num"><data value="190000">190 000</data></td>
+                        <td><span class="status-pill" data-in-stock="false">Ні</span></td>
+                        <td><div class="table-actions"><a href="admin-edit.html">Редагувати: Destiny Rod</a></div></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+        <section id="add-item-section">
+            <h2>Додати нову вудку</h2>
+            <form id="add-item-form" action="admin.html" method="get" class="form">
+                <fieldset class="form__group">
+                    <legend class="form__legend">Основні дані</legend>
+                    <div class="form__row">
+                        <label for="add-title" class="form__label">Назва вудки</label>
+                        <input id="add-title" name="title" type="text" required minlength="2" maxlength="80" aria-describedby="add-title-hint" class="form__control">
+                        <p id="add-title-hint" class="form__hint">Від 2 до 80 символів, наприклад: Destiny Rod</p>
+                    </div>
+                    <div class="form__row">
+                        <label for="add-item-code" class="form__label">Код елемента</label>
+                        <input id="add-item-code" name="itemCode" type="text" required pattern="[A-Z]{3}-[0-9]{3}" aria-describedby="add-item-code-hint" class="form__control">
+                        <p id="add-item-code-hint" class="form__hint">Формат: три великі латинські літери, дефіс і три цифри (наприклад, ROD-007)</p>
+                    </div>
+                    <div class="form__row">
+                        <label for="add-category" class="form__label">Категорія</label>
+                        <select id="add-category" name="category" required class="form__control">
+                            <option value="">-- Оберіть категорію --</option>
+                            <option value="starter">Початкові</option>
+                            <option value="pro">Професійні</option>
+                            <option value="special">Спеціальні</option>
+                        </select>
+                    </div>
+                    <div class="form__row">
+                        <label for="add-price" class="form__label">Вартість, C$</label>
+                        <input id="add-price" name="price" type="number" required min="0" max="10000000" step="1" aria-describedby="add-price-hint" class="form__control">
+                        <p id="add-price-hint" class="form__hint">Ціле число від 0 до 10 000 000 C$</p>
+                    </div>
+                    <div class="form__row">
+                        <label for="add-added-at" class="form__label">Дата додавання</label>
+                        <input id="add-added-at" name="addedAt" type="date" required min="2024-01-01" max="2026-12-31" aria-describedby="add-added-at-hint" class="form__control">
+                        <p id="add-added-at-hint" class="form__hint">Дата у межах 2024–2026 років</p>
+                    </div>
+                    <div class="form__row">
+                        <label for="add-image-file" class="form__label">Зображення вудки</label>
+                        <input id="add-image-file" name="imageFile" type="file" accept="image/png,image/jpeg,image/webp" aria-describedby="add-image-file-hint" class="form__control">
+                        <p id="add-image-file-hint" class="form__hint">Допустимі формати: PNG, JPEG або WebP</p>
+                    </div>
+                </fieldset>
+                <fieldset class="form__group">
+                    <legend class="form__legend">Опис та наявність</legend>
+                    <div class="form__row form__row--full">
+                        <label for="add-description" class="form__label">Опис вудки</label>
+                        <textarea id="add-description" name="description" rows="4" cols="40" maxlength="400" aria-describedby="add-description-hint" class="form__control"></textarea>
+                        <p id="add-description-hint" class="form__hint">До 400 символів: характеристики та призначення вудки</p>
+                    </div>
+                    <div class="form__row form__row--full">
+                        <label for="add-in-stock" class="form__choice-label">
+                            <input id="add-in-stock" name="inStock" type="checkbox" value="true" class="form__check">
+                            В наявності в інвентарі
+                        </label>
+                    </div>
+                </fieldset>
+                <p class="form__actions">
+                    <button type="submit" class="btn btn--primary">Додати</button>
+                    <button type="reset" class="btn btn--secondary">Очистити</button>
+                </p>
+            </form>
+        </section>
+    </main>
+    <aside class="site-aside">
+        <h2>Додаткова інформація</h2>
+        <p>Усі характеристики вудок відповідають офіційним даним гри Fisch станом на 2026 рік</p>
+    </aside>
+    <footer class="site-footer">
+        <p class="site-footer__copy">Розробив Милка Данила (ІН-42/2) &copy; 2026</p>
+        <a href="admin.html" class="site-footer__link" aria-current="page">Адміністрування</a>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,12 @@
+import { buildDetailsUrl, formatDate, formatPrice, pluralize } from './format.js';
+const forms = { one: 'вудка', few: 'вудки', many: 'вудок', other: 'вудок' };
+console.assert(pluralize(1, forms) === 'вудка', 'pluralize 1');
+console.assert(pluralize(2, forms) === 'вудки', 'pluralize 2');
+console.assert(pluralize(5, forms) === 'вудок', 'pluralize 5');
+console.assert(pluralize(11, forms) === 'вудок', 'pluralize 11');
+console.assert(pluralize(21, forms) === 'вудка', 'pluralize 21');
+console.assert(pluralize(22, forms) === 'вудки', 'pluralize 22');
+console.assert(pluralize(111, forms) === 'вудок', 'pluralize 111');
+console.assert(formatDate('2024-02-15').includes('лютого'), 'formatDate February');
+console.assert(typeof formatPrice(2000) === 'string' && formatPrice(2000).length > 0, 'formatPrice');
+console.assert(buildDetailsUrl('flimsy-rod', 'http://localhost:5500/index.html').endsWith('details.html?id=flimsy-rod'), 'buildDetailsUrl');

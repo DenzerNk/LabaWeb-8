@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Редагування елемента каталогу Destiny Rod у навчальній панелі адміністрування Fisch">
+    <title>Редагування: Destiny Rod – Fisch: Енциклопедія Рибалки</title>
+    <link rel="icon" href="favicon.ico">
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+    <header id="site-header" class="site-header">
+        <p class="site-header__brand"><strong>Fisch: Енциклопедія Рибалки</strong></p>
+        <p class="site-header__author">Автор проєкту: Милка Данила, студент групи ІН-42/2</p>
+        <nav aria-label="Основна навігація" class="site-nav">
+            <ul class="site-nav__list">
+                <li class="site-nav__item"><a href="index.html" class="site-nav__link">Каталог вудок</a></li>
+                <li class="site-nav__item"><a href="details.html" class="site-nav__link">Деталі вудки</a></li>
+                <li class="site-nav__item"><a href="about.html" class="site-nav__link">Про проєкт</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main class="page-main">
+        <nav aria-label="Хлібні крихти" class="breadcrumbs">
+            <ol class="breadcrumbs__list">
+                <li class="breadcrumbs__item"><a href="admin.html">Адміністрування</a></li>
+                <li class="breadcrumbs__item" aria-current="page">Редагування: Destiny Rod</li>
+            </ol>
+        </nav>
+        <h1>Редагування: Destiny Rod</h1>
+        <p class="measure">Навчальна форма редагування існуючого елемента каталогу, заповнена поточними даними вудки Destiny Rod</p>
+        <section id="edit-item-section">
+            <h2>Параметри елемента</h2>
+            <form id="edit-item-form" action="admin-edit.html" method="get" class="form">
+                <input type="hidden" name="id" value="6">
+                <fieldset class="form__group">
+                    <legend class="form__legend">Основні дані</legend>
+                    <div class="form__row">
+                        <label for="edit-title" class="form__label">Назва вудки</label>
+                        <input id="edit-title" name="title" type="text" value="Destiny Rod" required minlength="2" maxlength="80" aria-describedby="edit-title-hint" class="form__control">
+                        <p id="edit-title-hint" class="form__hint">Від 2 до 80 символів, наприклад: Destiny Rod</p>
+                    </div>
+                    <div class="form__row">
+                        <label for="edit-item-code" class="form__label">Код елемента</label>
+                        <input id="edit-item-code" name="itemCode" type="text" value="ROD-006" required pattern="[A-Z]{3}-[0-9]{3}" aria-describedby="edit-item-code-hint" class="form__control">
+                        <p id="edit-item-code-hint" class="form__hint">Формат: три великі латинські літери, дефіс і три цифри (наприклад, ROD-006)</p>
+                    </div>
+                    <div class="form__row">
+                        <label for="edit-category" class="form__label">Категорія</label>
+                        <select id="edit-category" name="category" required class="form__control">
+                            <option value="">-- Оберіть категорію --</option>
+                            <option value="starter">Початкові</option>
+                            <option value="pro">Професійні</option>
+                            <option value="special" selected>Спеціальні</option>
+                        </select>
+                    </div>
+                    <div class="form__row">
+                        <label for="edit-price" class="form__label">Вартість, C$</label>
+                        <input id="edit-price" name="price" type="number" value="190000" required min="0" max="10000000" step="1" aria-describedby="edit-price-hint" class="form__control">
+                        <p id="edit-price-hint" class="form__hint">Ціле число від 0 до 10 000 000 C$</p>
+                    </div>
+                    <div class="form__row">
+                        <label for="edit-added-at" class="form__label">Дата додавання</label>
+                        <input id="edit-added-at" name="addedAt" type="date" value="2024-08-01" required min="2024-01-01" max="2026-12-31" aria-describedby="edit-added-at-hint" class="form__control">
+                        <p id="edit-added-at-hint" class="form__hint">Дата у межах 2024–2026 років</p>
+                    </div>
+                    <div class="form__row">
+                        <label for="edit-image-file" class="form__label">Оновити зображення вудки</label>
+                        <input id="edit-image-file" name="imageFile" type="file" accept="image/png,image/jpeg,image/webp" aria-describedby="edit-image-file-hint" class="form__control">
+                        <p id="edit-image-file-hint" class="form__hint">Залиште порожнім, якщо поточне зображення змінювати не потрібно (PNG, JPEG, WebP)</p>
+                    </div>
+                </fieldset>
+                <fieldset class="form__group">
+                    <legend class="form__legend">Опис та наявність</legend>
+                    <div class="form__row form__row--full">
+                        <label for="edit-description" class="form__label">Опис вудки</label>
+                        <textarea id="edit-description" name="description" rows="4" cols="40" maxlength="400" aria-describedby="edit-description-hint" class="form__control">Одна з найдорожчих спеціальних вудок у грі Fisch. Має рекордний показник удачі (+250%) та підходить для лову міфічних риб</textarea>
+                        <p id="edit-description-hint" class="form__hint">До 400 символів: характеристики та призначення вудки</p>
+                    </div>
+                    <div class="form__row form__row--full">
+                        <label for="edit-in-stock" class="form__choice-label">
+                            <input id="edit-in-stock" name="inStock" type="checkbox" value="true" class="form__check">
+                            В наявності в інвентарі
+                        </label>
+                    </div>
+                </fieldset>
+                <p class="form__actions">
+                    <button type="submit" class="btn btn--primary">Зберегти зміни</button>
+                    <button type="reset" class="btn btn--secondary">Скасувати зміни</button>
+                </p>
+            </form>
+            <p><a href="admin.html">Повернутися до адміністрування</a></p>
+        </section>
+    </main>
+    <aside class="site-aside">
+        <h2>Додаткова інформація</h2>
+        <p>Усі характеристики вудок відповідають офіційним даним гри Fisch станом на 2026 рік</p>
+    </aside>
+    <footer class="site-footer">
+        <p class="site-footer__copy">Розробив Милка Данила (ІН-42/2) &copy; 2026</p>
+        <a href="admin.html" class="site-footer__link">Адміністрування</a>
+    </footer>
+</body>
+</html>

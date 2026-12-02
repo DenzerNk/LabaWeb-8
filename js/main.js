@@ -1,0 +1,10 @@
+import { RODS } from './data.js';
+import { requireElement } from './dom.js';
+import { renderCatalog } from './catalog.js';
+import { createCatalogClickHandler, updateFavoritesCounter } from './actions.js';
+const catalogList = requireElement('#catalog');
+const cardTemplate = requireElement('#rod-card-template');
+const favoritesCounter = requireElement('#favorites-counter');
+renderCatalog(RODS, catalogList, cardTemplate);
+updateFavoritesCounter(favoritesCounter, catalogList);
+catalogList.addEventListener('click', createCatalogClickHandler(favoritesCounter));
